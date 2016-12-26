@@ -1,7 +1,7 @@
-On each state transition, the server should send a message to all clients, updating their state.
+On each state transition, the server should send a `clientUpdate` message to each client, updating their state.
 
 ## State: `waiting for players`
-When a game is first created, it enters the `waiting for players` state. When the players are ready to start, the `start` ws message should be sent by a (any?) client.
+When a game is first created via the `createGame` message, it enters the `waiting for players` state. Players join the game by sending the `joinGame` message with the game ID. When the players are ready to start, the `startGame` message should be sent by a (any?) client.
 
 ### Exit conditions and actions
 - `start` message is received
@@ -10,13 +10,13 @@ When a game is first created, it enters the `waiting for players` state. When th
   - the game's `currentRound` object should be populated according to the first entry in the `rounds` array
   - a player is selected randomly to be the first leader
   - **game enters `selecting team` state**
-  - each client update message includes only that client's player's role
+  - each `clientUpdate` message includes only that client's player's role
 - `delete` message is received
   - the game is deleted and all players return to the lobby
 
 
 ## State: `selecting team`
-The team leader selects which players should go on the mission. Once the players have been selected, the leader's client should send the `selectTeam` ws message, containing an array of the selected players' IDs.
+The team leader selects which players should go on the mission. Once the players have been selected, the leader's client should send the `selectTeam` message, containing an array of the selected players' IDs.
 
 ### Exit conditions and actions
 - `selectTeam` message is received.
@@ -25,10 +25,10 @@ The team leader selects which players should go on the mission. Once the players
 
 
 ## State: `voting on team`
-All players vote to approve or reject the proposed team by sending to the server an `approveTeam` or `rejectTeam` ws message. The `currentRound.votes` array is populated with the votes. Once all votes have been received, all clients are updated with the voting data and the game enters either the `selecting team` or `running mission` state.
+All players vote to approve or reject the proposed team by sending to the server an `approveTeam` or `rejectTeam` message. The `currentRound.votes` array is populated with the votes. Once all votes have been received, all clients are updated with the voting data and the game enters either the `selecting team` or `running mission` state.
 
 ### Exit conditions and actions
-- An `approveTeam` or `rejectTeam` ws message is received for all players.
+- An `approveTeam` or `rejectTeam` message is received for all players.
   - If *more than half* are `approveTeam`, then the team is approved and the **game enters the `executing mission` state**.
   - Otherwise, the team is rejected.
     - `numRejections` is incremented; if it exceeds the maximum number (4?), then the spies win and the **game enters the `game over` state**.
@@ -36,10 +36,10 @@ All players vote to approve or reject the proposed team by sending to the server
 
 
 ## State: `executing mission`
-The players on the mission team should send to the server a `succeedMission` or `failMission` ws message. Once a message for each mission team player has been received, the game enters either the `game over` or `selecting team` state.
+The players on the mission team should send to the server a `succeedMission` or `failMission` message. Once a message for each mission team player has been received, the game enters either the `game over` or `selecting team` state.
 
 ### Exit conditions and actions
-- A `succeedMission` or `failMission` ws message is received for all players on the mission team
+- A `succeedMission` or `failMission` message is received for all players on the mission team
   - If the number of `failMission` messages meets or exceeds the `numFailsRequired` for that round, then the mission fails.
     - If the game's `numFails` hits 3, then the **game enters the `game over` state** and the spies win.
     - Otherwise, the player to the left of the current leader becomes the new leader and the game enters the `selecting team` state.
