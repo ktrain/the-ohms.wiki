@@ -6,7 +6,7 @@ All ws messages should be JSON. The outermost layer is referred to as the envelo
   "type": <string>,
   "payload": <object>
 }
-
+```
 
 ## State transition messages
 Whenever a game state transition occurs, the server will send an update message to each client, containing the full game state.
@@ -26,3 +26,4 @@ Whenever a game state transition occurs, the server will send an update message 
     }
   }
 }
+```
