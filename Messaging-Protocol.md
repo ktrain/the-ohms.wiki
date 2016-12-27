@@ -1,9 +1,10 @@
-All ws messages should be JSON. The outermost layer is referred to as the envelope.
+All ws messages should be JSON. The outermost layer is referred to as the envelope. Each envelope requires the user's player ID.
 
 ## Envelope schema
 ```json
 {
   "type": <string>,
+  "playerId": <string>,
   "payload": <object>
 }
 ```
