@@ -1,5 +1,7 @@
 All socket messages should be in JSON. Once the user has created a player via the [HTTP API](/ktrain/the-ohms/wiki/HTTP-API), joining a game, in-game actions, and game state updates from the server are handled via WebSocket messages.
 
+Current Socket API version: `v1`.
+
 ## Client-to-server messages
 
 Each client-to-server message requires a `type` and the user's `playerId`. Most messages also require a `payload` object.
