@@ -9,7 +9,7 @@ Joins a game.
 ```json
 {
   "type": "joinGame",
-  "playerId": "<playerId>"
+  "playerId": "<playerId>",
   "payload": {
     "gameId": "<gameId>"
   }
@@ -72,6 +72,11 @@ Signifies the player wishing for the current mission to succeed. Will only take 
 
 ### `failMission`
 Signifies the player wishing for the current mission to fail. Will only take effect if the player is on the selected team and the current game state is `executing mission`.
+```json
+{
+  "type": "failMission"
+}
+```
 
 
 ## Server-to-client messages
