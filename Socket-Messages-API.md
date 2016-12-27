@@ -90,7 +90,7 @@ Signifies the player wishing for the current mission to fail. Will only take eff
 
 
 ## Server-to-client messages
-Each server-to-client message will have a `type`.
+Each server-to-client message will have an API `version` and a `type`.
 
 ### `gameDeleted`
 Sent when the game the player is currently in is deleted.
@@ -99,6 +99,7 @@ Sent when the game the player is currently in is deleted.
   "version": 1,
   "type": "gameDeleted"
 }
+```
 
 ### `clientUpdate`
 Whenever a game state transition occurs, the server will send a `clientUpdate` message to each client, containing the full game state.
