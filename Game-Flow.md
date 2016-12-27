@@ -1,17 +1,17 @@
 On each state transition, the server should send a `clientUpdate` message to each client, updating their state.
 
 ## State: `waiting for players`
-When a game is first created via the `createGame` message, it enters the `waiting for players` state. Players join the game by sending the `joinGame` message with the game ID. When the players are ready to start, the `startGame` message should be sent by a (any?) client.
+When a game is first created via `POST /games`, it enters the `waiting for players` state. Players join the game using `POST /games/:id/join`. When the players are ready to start, the `startGame` message should be sent by a (any?) client.
 
 ### Exit conditions and actions
-- `start` message is received
+- `startGame` message is received
   - the game's `rounds` array should be populated according to the number of players
   - the spies are randomly selected and the `roles` array is populated; this data is not shared with clients
   - the game's `currentRound` object should be populated according to the first entry in the `rounds` array
   - a player is selected randomly to be the first leader
   - **game enters `selecting team` state**
   - each `clientUpdate` message includes only that client's player's role
-- `delete` message is received
+- `deleteGame` message is received
   - the game is deleted and all players return to the lobby
 
 
