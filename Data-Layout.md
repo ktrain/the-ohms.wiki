@@ -14,8 +14,8 @@ name   | string
 A game consists of a list of players, and the game state.
 
 ### Schema
-Name          | Type
---------------|-----------
+Name              | Type
+------------------|-----------
 id                | UUID
 name              | string (auto-generated)
 players           | array of players
