@@ -1,4 +1,4 @@
-Handles player and game creation. Requests should be made over HTTPS and request bodies should be JSON.
+Handles player and game creation. Requests should be made over HTTPS and request bodies should be JSON. Joining a game, doing in-game actions, and game state updates from the server are done via the [Socket Messages API](/ktrain/the-ohms/wiki/Socket-Messages-API).
 
 Current API version: `v1`
 
