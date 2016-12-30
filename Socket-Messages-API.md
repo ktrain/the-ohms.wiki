@@ -44,7 +44,7 @@ Selects a mission team for the players to vote on. Will only have an effect if t
 ```json
 {
   "version": 1,
-  "type": "selectTeam"
+  "type": "selectTeam",
   "payload": {
     "team": ["<playerId0>", "<playerId1>", "<...>"]
   }
