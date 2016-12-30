@@ -4,7 +4,7 @@ Current Socket API version: `v1`.
 
 ## Client-to-server messages
 
-All socket messages should be in JSON. Each client-to-server message requires an API `version`, a `type` and the user's `playerId`. Most messages also require a `payload` object.
+All socket messages should be in JSON. Each client-to-server message requires an API `version` and a `type`. Most messages also require a `payload` object.
 
 ### `joinGame`
 Joins a game.
@@ -12,7 +12,6 @@ Joins a game.
 {
   "version": 1,
   "type": "joinGame",
-  "playerId": "<playerId>",
   "payload": {
     "gameId": "<gameId>"
   }
@@ -20,12 +19,14 @@ Joins a game.
 ```
 
 ### `startGame`
-Triggers the start of the game the player is currently in.
+Triggers the start of the game with ID `gameId`. Will only take effect if the player is in the game and the game is in `waiting for players` state.
 ```json
 {
   "version": 1,
   "type": "startGame",
-  "playerId": "<playerId>"
+  "payload": {
+    "gameId": "<gameId>"
+  }
 }
 ```
 
@@ -34,8 +35,7 @@ Deletes the game that the player is currently in. Any players also in the game w
 ```json
 {
   "version": 1,
-  "type": "deleteGame",
-  "playerId": "<playerId>"
+  "type": "deleteGame"
 }
 ```
 
@@ -44,8 +44,7 @@ Selects a mission team for the players to vote on. Will only have an effect if t
 ```json
 {
   "version": 1,
-  "type": "selectTeam",
-  "playerId": "<playerId>",
+  "type": "selectTeam"
   "payload": {
     "team": ["<playerId0>", "<playerId1>", "<...>"]
   }
