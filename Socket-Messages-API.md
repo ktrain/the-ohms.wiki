@@ -19,7 +19,7 @@ Joins a game.
 ```
 
 ### `startGame`
-Triggers the start of the game with ID `gameId`. Will only take effect if the player is in the game and the game is in `waiting for players` state.
+Triggers the start of the game with ID `gameId`. Will only take effect if the player is in the game and the game is in `waiting for players` state. The game ID is required because the server has no way of finding a game by player ID.
 ```json
 {
   "version": 1,
