@@ -7,13 +7,13 @@ Current HTTP API version: `v1`
 ### `POST`
 Creates a new player.
 
-Request: `POST /players`
+**Request**: `POST /players`  
 ```json
 {
   "name": "<name>"
 }
 ```
-Response:
+**Response**:  
 ```json
 {
   "player": {
@@ -29,13 +29,37 @@ Response:
 ### `POST`
 Creates a new game.
 
-Request: `POST /games`
-Response:
+**Request**: `POST /games`  
+**Response**:  
 ```json
 {
   "game": {
     "id": "<uuid>",
-    "name": "<randomly generated name>"
+    "name": "<randomly generated name>",
+    "state": "waiting for players",
+    "players": []
   }
+}
+```
+
+### `GET`
+Gets a list of all games.
+
+**Request**: `GET /games`  
+**Response**:  
+```json
+{
+  "count": <n>,
+  "list": [
+    {
+        "id": "<uuid>",
+        "name": "carnivorous cheetah",
+        "state": "waiting for players",
+        "etc": "..."
+    },
+    {
+        "etc": "..."
+    }
+  ]
 }
 ```
