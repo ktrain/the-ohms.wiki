@@ -2,7 +2,10 @@ Once the user has created a player via the [HTTP API](/ktrain/the-ohms/wiki/HTTP
 
 The socket connection request requires a player ID to be specified in the query string. The following has worked in testing:
 ```javascript
-const socketClient = require('socket.io-client')(socketUrl, { query: `playerId=${player.id}` });
+const socketClient = require('socket.io-client')(
+    socketUrl,
+    { query: `playerId=${player.id}` }
+);
 ```
 
 Current Socket API version: `v1`
