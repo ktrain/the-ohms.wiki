@@ -1,6 +1,11 @@
 Once the user has created a player via the [HTTP API](/ktrain/the-ohms/wiki/HTTP-API), joining a game, in-game actions, and game state updates from the server are handled via WebSocket messages.
 
-Current Socket API version: `v1`.
+The socket connection request requires a player ID to be specified in the query string. The following has worked in testing:
+```javascript
+const socketClient = require('socket.io-client')(socketUrl, { query: `playerId=${player.id}` });
+```
+
+Current Socket API version: `v1`
 
 ## Client-to-server messages
 
