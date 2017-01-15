@@ -18,10 +18,21 @@ Name              | Type
 ------------------|-----------
 id                | UUID
 name              | string (auto-generated)
-players           | array of players
-state             | string in ['waiting for players', 'selecting team', 'voting on team', 'executing mission', 'game over']
-rounds            | `[ { mission: { teamSize: int, numFailsRequired: int } }, ... ]`
-currentRoundIndex | `{ index: int, team: [player IDs], votes: [ { playerId: UUID, approve: bool }, ... ]`
+players           | [player]
+state             | string in `['waiting for players', 'selecting team', 'voting on team', 'executing mission', 'game over']`
+rounds            | [round]
+currentRoundIndex | int
 numRejections     | int
 numSuccesses      | int
 numFails          | int
+
+## Round
+
+Rounds exist only in the `game.rounds` array.
+
+### Schema
+Name              | Type
+------------------|-----------
+teamSize          | int
+team              | [player]
+numFailsRequired  | int
