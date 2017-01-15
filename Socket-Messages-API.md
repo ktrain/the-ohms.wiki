@@ -8,7 +8,7 @@ const socketClient = require('socket.io-client')(
 );
 ```
 
-Current Socket API version: `v1`
+Current Socket API version: `1`
 
 ## Client-to-server messages
 
@@ -27,23 +27,20 @@ Joins a game.
 ```
 
 ### `startGame`
-Triggers the start of the game with ID `gameId`. Will only take effect if the player is in the game and the game is in `waiting for players` state. The game ID is required because the server has no way of finding a game by player ID.
+Triggers the start of the game that the player is in. Will only take effect if the player is in a game and the game is in `waiting for players` state.
 ```json
 {
   "version": 1,
-  "type": "startGame",
-  "payload": {
-    "gameId": "<gameId>"
-  }
+  "type": "startGame"
 }
 ```
 
-### `deleteGame`
-Deletes the game that the player is currently in. Any players also in the game will be sent back to the lobby.
+### `leaveGame`
+Removes player from the game it is currently in. If the player is the last one in the game, then the game will be deleted.
 ```json
 {
   "version": 1,
-  "type": "deleteGame"
+  "type": "leaveGame"
 }
 ```
 
@@ -99,17 +96,8 @@ Signifies the player wishing for the current mission to fail. Will only take eff
 ## Server-to-client messages
 Each server-to-client message will have an API `version` and a `type`.
 
-### `gameDeleted`
-Sent when the game the player is currently in is deleted.
-```json
-{
-  "version": 1,
-  "type": "gameDeleted"
-}
-```
-
 ### `clientUpdate`
-Whenever a game state transition occurs, the server will send a `clientUpdate` message to each client, containing the full game state.
+Whenever a game state transition occurs, the server will send a `clientUpdate` message to each client, containing the full game state. See the [Data Specifications](/ktrain/the-ohms/wiki/Data-Specifications) page for the full game and round specs. 
 ```json
 {
   "version": 1,
@@ -118,11 +106,7 @@ Whenever a game state transition occurs, the server will send a `clientUpdate` m
     "players": [],
     "state": "<state>",
     "rounds": [],
-    "currentRound": {
-      "index": <int>,
-      "team": [],
-      "votes": [],
-    }
+    "currentRoundIndex": 0
   }
 }
 ```
