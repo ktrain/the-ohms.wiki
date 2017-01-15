@@ -18,15 +18,15 @@ Name              | Type
 ------------------|-----------
 id                | UUID
 name              | string (auto-generated)
-players           | [player]
+players           | [[player](#players)]
 state             | string in `['waiting for players', 'selecting team', 'voting on team', 'executing mission', 'game over']`
-rounds            | [round]
+rounds            | [[round](#rounds)]
 currentRoundIndex | int
 numRejections     | int
 numSuccesses      | int
 numFails          | int
 
-## Round
+## Rounds
 
 Rounds exist only in the `game.rounds` array.
 
@@ -34,5 +34,5 @@ Rounds exist only in the `game.rounds` array.
 Name              | Type
 ------------------|-----------
 teamSize          | int
-team              | [player]
+team              | [[player](#players)]
 numFailsRequired  | int
