@@ -1,28 +1,29 @@
-Once the user has created a player via the [HTTP API](/ktrain/the-ohms/wiki/HTTP-API), joining a game, in-game actions, and game state updates from the server are handled via WebSocket messages.
+Once the user has created a player via the [HTTP API](/ktrain/the-ohms/wiki/HTTP-API), he or she should join or create a game by establishing a socket connection. In-game actions and game state updates from the server are handled via messages over that socket connection.
 
-The socket connection request requires a player ID to be specified in the query string. The following has worked in testing:
+**Current Socket API version: `1`**
+
+## Connecting
+
+The socket connection request requires a player ID to be specified in the query string, and takes an optional game ID. If a game ID is specified, then  The following has worked in testing:
 ```javascript
 const socketClient = require('socket.io-client')(
     socketUrl,
-    { query: `playerId=${player.id}` }
+    { query: `playerId=${player.id}&gameId=${gameId}` }
 );
 ```
 
-Current Socket API version: `1`
+If `gameId` is specified, then the player will be added to that game. Otherwise, a new game is created and the player is added it.
 
 ## Client-to-server messages
 
 All socket messages should be in JSON. Each client-to-server message requires an API `version` and a `type`. Most messages also require a `payload` object.
 
-### `joinGame`
-Joins a game.
+### `leaveGame`
+Removes player from the game it is currently in. If the player is the last one in the game, then the game will be deleted.
 ```json
 {
   "version": 1,
-  "type": "joinGame",
-  "payload": {
-    "gameId": "<gameId>"
-  }
+  "type": "leaveGame"
 }
 ```
 
@@ -32,15 +33,6 @@ Triggers the start of the game that the player is in. Will only take effect if t
 {
   "version": 1,
   "type": "startGame"
-}
-```
-
-### `leaveGame`
-Removes player from the game it is currently in. If the player is the last one in the game, then the game will be deleted.
-```json
-{
-  "version": 1,
-  "type": "leaveGame"
 }
 ```
 
