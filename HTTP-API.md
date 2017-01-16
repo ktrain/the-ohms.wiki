@@ -26,22 +26,6 @@ Creates a new player.
 
 ## `/games`
 
-### `POST`
-Creates a new game.
-
-**Request**: `POST /games`  
-**Response**:  
-```json
-{
-  "game": {
-    "id": "<uuid>",
-    "name": "<randomly generated name>",
-    "state": "waiting for players",
-    "players": []
-  }
-}
-```
-
 ### `GET`
 Gets a list of all games.
 
