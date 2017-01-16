@@ -4,7 +4,7 @@ Once the user has created a player via the [HTTP API](/ktrain/the-ohms/wiki/HTTP
 
 ## Connecting
 
-The socket connection request requires a player ID to be specified in the query string, and takes an optional game ID. If a game ID is specified, then  The following has worked in testing:
+The socket connection request requires a player ID to be specified in the query string, and takes an optional game ID. The following has worked in testing:
 ```javascript
 const socketClient = require('socket.io-client')(
     socketUrl,
