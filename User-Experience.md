@@ -1,3 +1,7 @@
+## Mockups
+
+- [Name input, game list, and game lobby](https://xd.adobe.com/view/9a825120-15e8-4987-908d-6c19a43ad0a6/)
+
 ## Upon arrival at the app
 1. User must enter their name.
 1. Once entered and submitted, they see:
