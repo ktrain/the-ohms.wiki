@@ -1,7 +1,7 @@
 On each state transition, the server should send a `clientUpdate` message to each client, updating their state.
 
 ## State: `waiting for players`
-When a game is first created via `POST /games`, it enters the `waiting for players` state. Players join the game using the `joinGame` message. When the players are ready to start, the `startGame` message should be sent by a (any?) client.
+When a game is first created, it enters the `waiting for players` state. Players join the game using the `joinGame` message. When the players are ready to start, the `startGame` message should be sent by a (any?) client.
 
 ### Exit conditions and actions
 - `startGame` message is received
@@ -11,8 +11,8 @@ When a game is first created via `POST /games`, it enters the `waiting for playe
   - a player is selected randomly to be the first leader
   - **game enters `selecting team` state**
   - each `clientUpdate` message includes only that client's player's role
-- `deleteGame` message is received
-  - the game is deleted and all players return to the lobby
+- `leaveGame` message is received from the last player in the game
+  - game is deleted
 
 
 ## State: `selecting team`
