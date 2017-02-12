@@ -27,8 +27,20 @@ Removes player from the game it is currently in. If the player is the last one i
 }
 ```
 
+### `kickPlayer`
+Removes a target player from the game. Will only take effect if the messaging player has joined the game least recently and the game is in the `waiting for players` state.
+```json
+{
+  "version": 1,
+  "type": "kickPlayer",
+  "payload": {
+    "playerId": "<playerId>"
+  }
+}
+```
+
 ### `startGame`
-Triggers the start of the game that the player is in. Will only take effect if the player is in a game and the game is in `waiting for players` state.
+Triggers the start of the game that the player is in. Will only take effect if the player has joined the game least recently and the game is in `waiting for players` state.
 ```json
 {
   "version": 1,
