@@ -4,15 +4,15 @@ On each state transition, the server should send a `clientUpdate` message to eac
 When a game is first created, it enters the `waiting for players` state. Players join the game by opening a socket connection with the game ID. When the players are ready to start, the `startGame` message should be sent by the player who joined the game least recently).
 
 ### Exit conditions and actions
+- `leaveGame` message is received from the only player in the game
+  - game is deleted
 - `startGame` message is received from the "oldest" player
   - the game's `rounds` array should be populated according to the number of players
   - the spies are randomly selected, populating the game's `spies` array (can we easily avoid broadcasting this info?)
   - the game's `currentRoundIndex` is set to 0
-  - the game's `currentRound` object should be populated according to the 0th in the `rounds` array
-  - a player is selected randomly to be the first leader
+  - the game's `currentRound` object is populated with an empty `team` array and empty `votes` and `mission` objects
+  - a player is selected randomly to be the first leader (`currentRound.leaderIndex`)
   - **game enters `selecting team` state**
-- `leaveGame` message is received from the last player in the game
-  - game is deleted
 
 
 ## State: `selecting team`
