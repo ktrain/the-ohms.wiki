@@ -22,7 +22,6 @@ players           | [[player](#players)]
 state             | string in `['waiting for players', 'selecting team', 'voting on team', 'executing mission', 'game over']`
 rounds            | [[round](#rounds)]
 roundIndex        | int
-numRejections     | int
 numSuccesses      | int
 numFails          | int
 
@@ -37,4 +36,5 @@ teamSize          | int
 numFailsRequired  | int
 team              | [[player](#players)]
 votes             | object mapping player IDs to `true|false`
+numRejections     | int
 mission           | object mapping player IDs to `true|false`
