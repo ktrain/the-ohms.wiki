@@ -33,7 +33,7 @@ As each vote is submitted, the `currentRound.votes` object is populated with `tr
 - An `approveTeam` or `rejectTeam` message is received from each player.
   - If *more than half* are `approveTeam`, then the team is approved and the **game enters the `executing mission` state**.
   - Otherwise, the team is rejected.
-    - `numRejections` is incremented; if it exceeds the maximum number (4?), then the **game enters the `spies win` state**.
+    - `numRejections` is incremented; if it exceeds the maximum number (4), then the **game enters the `spies win` state**.
     - Otherwise, the player to the left of the current leader becomes the new leader and the **game enters the `selecting team` state**.
 
 
