@@ -21,7 +21,7 @@ name              | string (auto-generated)
 players           | [[player](#players)]
 state             | string in `['waiting for players', 'selecting team', 'voting on team', 'executing mission', 'game over']`
 rounds            | [[round](#rounds)]
-currentRoundIndex | int
+roundIndex        | int
 numRejections     | int
 numSuccesses      | int
 numFails          | int
@@ -34,5 +34,7 @@ Rounds exist only in the `game.rounds` array.
 Name              | Type
 ------------------|-----------
 teamSize          | int
-team              | [[player](#players)]
 numFailsRequired  | int
+team              | [[player](#players)]
+votes             | object mapping player IDs to `true|false`
+mission           | object mapping player IDs to `true|false`
