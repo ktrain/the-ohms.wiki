@@ -33,24 +33,24 @@ As each vote is submitted, the `currentRound.votes` object is populated with `tr
 - An `approveTeam` or `rejectTeam` message is received from each player.
   - If *more than half* are `approveTeam`, then the team is approved and the **game enters the `executing mission` state**.
   - Otherwise, the team is rejected.
-    - `numRejections` is incremented; if it exceeds the maximum number (4?), then the spies win and the **game enters the `game over` state**.
+    - `numRejections` is incremented; if it exceeds the maximum number (4?), then the **game enters the `spies win` state**.
     - Otherwise, the player to the left of the current leader becomes the new leader and the **game enters the `selecting team` state**.
 
 
 ## State: `executing mission`
-The players on the mission team should send to the server a `succeedMission` or `failMission` message. Once a message from each mission team player has been received, the game enters either the `game over` or `selecting team` state.
+The players on the mission team should send to the server a `succeedMission` or `failMission` message. Once a message from each mission team player has been received, the game enters the `ohms win`, `spies win`, or `selecting team` state.
 
 As each mission message is received, the `currentRound.mission` object is populated with `true` or `false` keyed on the submitting team member's player ID.
 
 ### Exit conditions and actions
 - A `succeedMission` or `failMission` message is received from each player on the mission team
   - If the number of `failMission` messages meets or exceeds the `numFailsRequired` for that round, then the mission fails.
-    - If the game's `numFails` hits 3, then the **game enters the `game over` state** and the spies win.
+    - If the game's `numFails` hits 3, then the **game enters the `spies win` state**.
     - Otherwise, the player to the left of the current leader becomes the new leader and the game enters the `selecting team` state.
   - Otherwise, the mission succeeds.
-    - If the game's `numSuccesses` hits 3, then the **game enters the `game over` state** and the ohms win.
+    - If the game's `numSuccesses` hits 3, then the **game enters the `ohms win` state**.
     - Otherwise, the player to the left of the current leader becomes the new leader and the **game enters the `selecting team` state**.
 
 
-## State: `game over`
+## State: `ohms win`/`spies win`
 Either the ohms or the spies have won.
