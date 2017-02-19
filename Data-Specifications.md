@@ -22,6 +22,7 @@ players           | [[player](#players)]
 state             | string in `['waiting for players', 'selecting team', 'voting on team', 'executing mission', 'game over']`
 rounds            | [[round](#rounds)]
 roundIndex        | int
+spyIndices        | [int]
 numSuccesses      | int
 numFails          | int
 
