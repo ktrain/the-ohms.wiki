@@ -14,8 +14,9 @@
 ## Game Lobby
 - Players can see:
   - the other players in the game, and view/modify their arrangement
-  - a start button
-- When the start button is pressed, the game begins and no addition players can join.
+  - who the current leader is
+  - if the player is the player who has been in the game the longest, they see a way of kicking unwanted players from the game, and a start button
+- When the start button is pressed by the "oldest" player, the game begins and no additional players can join.
   - A random player is selected as the leader.
 
 ### Concerns
@@ -35,21 +36,22 @@
 - Round information
   - How many on the team each round
   - How many fails required for each round for the mission to fail
+  - The number of rejected teams this round, and the maximum number of rejections
   - For past rounds, which missions succeeded/failed and how many fails on each
-- Past team composition
+- Past team compositions?
 - Past voting information? Maybe just the number of accepts and rejects?
 
 ## Team Selection
 
 ### Pertinent information during team selection
 - How many people must be selected
-- Past team composition
+- Past team composition?
 
 ## Team Voting
 
 ### Pertinent information during team voting
 - Team composition
-- Past team composition
+- Past team composition?
 - Past voting information? Maybe just the number of accepts and rejects?
 
 ## Mission Execution
