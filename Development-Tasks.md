@@ -1,0 +1,4 @@
+- Implement game exit/restart
+  - Game exit => delete game (who can do this?)
+  - Game restart => clear all game data, except players, and set state to `waiting for players`
+- Implement role reveal on transition from `waiting for players` to `selecting team`
