@@ -49,6 +49,8 @@
 
 ## Team Voting
 
+Sometimes, when there has been much deliberation and one or more players wish for the game to move along, they *force* a vote to occur, i.e., they say, "everyone vote right now: 3, 2, 1." Should this be implemented in the app?
+
 ### Pertinent information during team voting
 - Team composition
 - Past team composition?
